@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ma.alvelys.ui.controller.CertificatsController"
+            prefWidth="1240" prefHeight="720"
+            styleClass="app-root" stylesheets="@../css/part2.css">
+
+    <top>
+        <HBox styleClass="app-header" alignment="CENTER_LEFT" spacing="16">
+            <VBox spacing="2">
+                <Label text="ALVELYS" styleClass="brand"/>
+                <Label text="Partie 2 - Documents medicaux" styleClass="brand-sub"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Certificats (M6)" styleClass="page-badge"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox styleClass="content" spacing="16">
+
+            <!-- Liste des certificats -->
+            <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Certificats medicaux" styleClass="card-title"/>
+                <Label text="Periode de validite et date d'emission." styleClass="hint"/>
+
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <TextField fx:id="champFiltreConsultation" promptText="Filtrer par consultation (id)"
+                               HBox.hgrow="ALWAYS"/>
+                    <Button text="Filtrer" onAction="#filtrer" styleClass="btn-accent"/>
+                    <Button text="Actualiser" onAction="#actualiser" styleClass="btn-secondary"/>
+                </HBox>
+
+                <TableView fx:id="tableCertificats" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="N°" prefWidth="45"/>
+                        <TableColumn fx:id="colConsultation" text="Consult." prefWidth="70"/>
+                        <TableColumn fx:id="colPatient" text="Patient" prefWidth="120"/>
+                        <TableColumn fx:id="colDentiste" text="Dentiste" prefWidth="120"/>
+                        <TableColumn fx:id="colDebut" text="Debut" prefWidth="95"/>
+                        <TableColumn fx:id="colFin" text="Fin" prefWidth="95"/>
+                        <TableColumn fx:id="colDuree" text="Jours" prefWidth="55"/>
+                        <TableColumn fx:id="colMotif" text="Motif" prefWidth="200"/>
+                        <TableColumn fx:id="colEmission" text="Emission" prefWidth="95"/>
+                    </columns>
+                </TableView>
+
+                <HBox spacing="8">
+                    <Button text="Nouveau" onAction="#nouveauCertificat"
+                            styleClass="btn-secondary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="Enregistrer" onAction="#enregistrer"
+                            styleClass="btn-primary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="Supprimer" onAction="#supprimer"
+                            styleClass="btn-danger" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+
+            <!-- Formulaire + PDF -->
+            <VBox styleClass="card form-card" spacing="10">
+                <Label text="Detail du certificat" styleClass="card-title"/>
+                <VBox spacing="4">
+                    <Label text="Consultation (id)" styleClass="field-label"/>
+                    <TextField fx:id="champConsultation" promptText="ex. 1"/>
+                </VBox>
+                <HBox spacing="10">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Date de debut" styleClass="field-label"/>
+                        <DatePicker fx:id="champDebut" maxWidth="Infinity"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Date de fin" styleClass="field-label"/>
+                        <DatePicker fx:id="champFin" maxWidth="Infinity"/>
+                    </VBox>
+                </HBox>
+                <VBox spacing="4">
+                    <Label text="Date d'emission (vide = aujourd'hui)" styleClass="field-label"/>
+                    <DatePicker fx:id="champEmission" maxWidth="Infinity"/>
+                </VBox>
+                <VBox spacing="4">
+                    <Label text="Motif" styleClass="field-label"/>
+                    <TextArea fx:id="champMotif" promptText="ex. Arret de travail apres soins"
+                              prefRowCount="4" wrapText="true"/>
+                </VBox>
+
+                <Label text="Document PDF" styleClass="card-title"/>
+                <Label fx:id="labelPdf" text="Aucun PDF genere" styleClass="hint" wrapText="true"/>
+                <Button text="Generer PDF" onAction="#genererPdf" styleClass="btn-primary" maxWidth="Infinity"/>
+                <HBox spacing="8">
+                    <Button text="Ouvrir" onAction="#ouvrirPdf"
+                            styleClass="btn-secondary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="Imprimer" onAction="#imprimerPdf"
+                            styleClass="btn-secondary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER_LEFT">
+            <Label fx:id="labelMessage" styleClass="message-label" wrapText="true"/>
+        </HBox>
+    </bottom>
+</BorderPane>

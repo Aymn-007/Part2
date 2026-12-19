@@ -1,0 +1,262 @@
+/* ==========================================================================
+   ALVÉLYS — Partie 2 : charte graphique du Chapitre 3
+   Palette officielle :
+     Bleu marine   #0D1B2A   navigation sombre, texte
+     Bleu principal#1B5EBE   boutons d'action, liens, focus
+     Turquoise     #0FA3B1   accent, sélection, progression
+     Bleu clair    #E6F1FB   zones secondaires, tableaux
+     Blanc         #FFFFFF   cartes et formulaires
+     Vert          #22A06B   confirmation, statut positif
+     Orange        #E68619   avertissement, seuil
+     Rouge         #D93025   erreur, action destructrice
+   Typographie : Inter / Lato (repli Segoe UI).
+   Rayons 8–12 px, grille d'espacement de 8 px.
+   ========================================================================== */
+
+.root {
+    -fx-font-family: "Inter", "Lato", "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-text-fill: #0D1B2A;
+}
+
+.app-root {
+    -fx-background-color: #F1F6FC;
+}
+
+/* --------------------------------------------------------------- en-tête */
+.app-header {
+    -fx-background-color: #0D1B2A;
+    -fx-padding: 20 24 20 24;
+    -fx-border-color: transparent transparent #0FA3B1 transparent;
+    -fx-border-width: 0 0 3 0;
+}
+
+.brand {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.brand-sub {
+    -fx-text-fill: #A9C8EA;
+    -fx-font-size: 12px;
+}
+
+.page-badge {
+    -fx-background-color: #0FA3B1;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 16 6 16;
+    -fx-background-radius: 999;
+}
+
+/* ------------------------------------------------------------- contenu */
+.content {
+    -fx-padding: 24;
+}
+
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(13, 27, 42, 0.10), 16, 0, 0, 4);
+}
+
+.form-card {
+    -fx-min-width: 300;
+    -fx-pref-width: 320;
+    -fx-max-width: 340;
+}
+
+.card-title {
+    -fx-text-fill: #0D1B2A;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.page-title {
+    -fx-text-fill: #0D1B2A;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+}
+
+.hint {
+    -fx-text-fill: #5B6B7F;
+    -fx-font-size: 12px;
+}
+
+.field-label {
+    -fx-text-fill: #0D1B2A;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* ------------------------------------------------------------- champs */
+.text-field, .combo-box, .date-picker {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 8;
+    -fx-border-color: #C9D9EC;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 8 10 8 10;
+    -fx-text-fill: #0D1B2A;
+    -fx-font-size: 13px;
+}
+
+.text-field:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #1B5EBE;
+    -fx-border-width: 2;
+    -fx-background-color: #FFFFFF;
+}
+
+.text-field {
+    -fx-prompt-text-fill: #8A9BAE;
+}
+
+.combo-box .list-cell {
+    -fx-padding: 3 6 3 6;
+    -fx-text-fill: #0D1B2A;
+    -fx-font-size: 13px;
+}
+
+/* ------------------------------------------------------------- boutons */
+.button {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 9 16 9 16;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.btn-primary {
+    -fx-background-color: #1B5EBE;
+    -fx-text-fill: #FFFFFF;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #164C99;
+}
+
+.btn-secondary {
+    -fx-background-color: #E6F1FB;
+    -fx-text-fill: #1B5EBE;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #D3E5F8;
+}
+
+.btn-accent {
+    -fx-background-color: #0FA3B1;
+    -fx-text-fill: #FFFFFF;
+}
+
+.btn-accent:hover {
+    -fx-background-color: #0C8792;
+}
+
+.btn-danger {
+    -fx-background-color: #D93025;
+    -fx-text-fill: #FFFFFF;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #B3261E;
+}
+
+.btn-ghost {
+    -fx-background-color: transparent;
+    -fx-text-fill: #1B5EBE;
+    -fx-border-color: #C9D9EC;
+    -fx-border-width: 1;
+}
+
+.btn-ghost:hover {
+    -fx-background-color: #E6F1FB;
+    -fx-border-color: #1B5EBE;
+}
+
+/* ------------------------------------------------------------- tableau */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-background-radius: 10;
+    -fx-border-color: #C9D9EC;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #E6F1FB;
+    -fx-background-radius: 10 10 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 38;
+    -fx-border-color: transparent transparent #C9D9EC transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #0D1B2A;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-alignment: center-left;
+    -fx-padding: 0 8 0 8;
+}
+
+.table-view .table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: transparent transparent #E6F1FB transparent;
+    -fx-cell-size: 36;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #F8FBFF;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #D6F0F4;
+}
+
+.table-view .table-row-cell:selected .table-cell {
+    -fx-text-fill: #0D1B2A;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #0D1B2A;
+    -fx-font-size: 13px;
+    -fx-padding: 0 8 0 8;
+    -fx-alignment: center-left;
+}
+
+/* ------------------------------------------------------------- message */
+.footer {
+    -fx-padding: 8 24 16 24;
+}
+
+.message-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #5B6B7F;
+}
+
+/* ------------------------------------------------------------- divers */
+.total-box {
+    -fx-background-color: #E6F1FB;
+    -fx-background-radius: 10;
+    -fx-padding: 10 14 10 14;
+}
+
+.total-value {
+    -fx-text-fill: #22A06B;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.separator *.line {
+    -fx-border-color: #E6F1FB;
+    -fx-border-width: 1 0 0 0;
+}

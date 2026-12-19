@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ma.alvelys.ui.controller.OrdonnancesController"
+            prefWidth="1240" prefHeight="720"
+            styleClass="app-root" stylesheets="@../css/part2.css">
+
+    <top>
+        <HBox styleClass="app-header" alignment="CENTER_LEFT" spacing="16">
+            <VBox spacing="2">
+                <Label text="ALVELYS" styleClass="brand"/>
+                <Label text="Partie 2 - Documents medicaux" styleClass="brand-sub"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Ordonnances (M5)" styleClass="page-badge"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox styleClass="content" spacing="16">
+
+            <!-- Ordonnances + en-tete -->
+            <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Ordonnances" styleClass="card-title"/>
+                <Label text="Brouillon modifiable, ordonnance emise figee." styleClass="hint"/>
+
+                <HBox spacing="8" alignment="CENTER_LEFT">
+                    <TextField fx:id="champFiltreConsultation" promptText="Filtrer par consultation (id)"
+                               HBox.hgrow="ALWAYS"/>
+                    <Button text="Filtrer" onAction="#filtrer" styleClass="btn-accent"/>
+                    <Button text="Actualiser" onAction="#actualiser" styleClass="btn-secondary"/>
+                </HBox>
+
+                <TableView fx:id="tableOrdonnances" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="N°" prefWidth="45"/>
+                        <TableColumn fx:id="colConsultation" text="Consult." prefWidth="70"/>
+                        <TableColumn fx:id="colPatient" text="Patient" prefWidth="130"/>
+                        <TableColumn fx:id="colDentiste" text="Dentiste" prefWidth="130"/>
+                        <TableColumn fx:id="colEmission" text="Emission" prefWidth="130"/>
+                        <TableColumn fx:id="colStatut" text="Statut" prefWidth="80"/>
+                    </columns>
+                </TableView>
+
+                <HBox spacing="8">
+                    <Button text="Nouveau" onAction="#nouvelleOrdonnance"
+                            styleClass="btn-secondary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="Enregistrer" onAction="#enregistrer"
+                            styleClass="btn-primary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="Emettre" onAction="#emettre"
+                            styleClass="btn-accent" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="Supprimer" onAction="#supprimer"
+                            styleClass="btn-danger" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Consultation (id)" styleClass="field-label"/>
+                        <TextField fx:id="champConsultation" promptText="ex. 1"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Dentiste (id)" styleClass="field-label"/>
+                        <TextField fx:id="champDentiste" promptText="ex. 3"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Statut" styleClass="field-label"/>
+                        <Label fx:id="labelStatut" text="—" styleClass="page-badge"/>
+                    </VBox>
+                </HBox>
+                <VBox spacing="4">
+                    <Label text="Recommandations" styleClass="field-label"/>
+                    <TextArea fx:id="champRecommandations" promptText="Conseils au patient"
+                              prefRowCount="2" wrapText="true"/>
+                </VBox>
+            </VBox>
+
+            <!-- Lignes de prescription + PDF -->
+            <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS">
+                <Label text="Lignes de prescription" styleClass="card-title"/>
+                <Label text="Medicament, posologie, frequence, duree et instructions."
+                       styleClass="hint" wrapText="true"/>
+
+                <TableView fx:id="tableLignes" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colLigneId" text="N°" prefWidth="40"/>
+                        <TableColumn fx:id="colMedicament" text="Medicament" prefWidth="160"/>
+                        <TableColumn fx:id="colPosologie" text="Posologie" prefWidth="120"/>
+                        <TableColumn fx:id="colFrequence" text="Frequence" prefWidth="100"/>
+                        <TableColumn fx:id="colDuree" text="Duree" prefWidth="80"/>
+                        <TableColumn fx:id="colInstructions" text="Instructions" prefWidth="160"/>
+                    </columns>
+                </TableView>
+
+                <VBox spacing="4">
+                    <Label text="Medicament (catalogue actif)" styleClass="field-label"/>
+                    <ComboBox fx:id="champMedicament" maxWidth="Infinity"/>
+                </VBox>
+                <HBox spacing="8">
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Posologie" styleClass="field-label"/>
+                        <TextField fx:id="champPosologie" promptText="ex. 1 gelule"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Frequence" styleClass="field-label"/>
+                        <TextField fx:id="champFrequence" promptText="ex. 3 fois par jour"/>
+                    </VBox>
+                    <VBox spacing="4" HBox.hgrow="ALWAYS">
+                        <Label text="Duree" styleClass="field-label"/>
+                        <TextField fx:id="champDuree" promptText="ex. 7 jours"/>
+                    </VBox>
+                </HBox>
+                <VBox spacing="4">
+                    <Label text="Instructions" styleClass="field-label"/>
+                    <TextField fx:id="champInstructions" promptText="ex. Apres les repas"/>
+                </VBox>
+
+                <HBox spacing="8">
+                    <Button text="Ajouter ligne" onAction="#ajouterLigne"
+                            styleClass="btn-primary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="Modifier ligne" onAction="#modifierLigne"
+                            styleClass="btn-secondary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="Supprimer ligne" onAction="#supprimerLigne"
+                            styleClass="btn-danger" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </HBox>
+
+                <Label text="Document PDF" styleClass="card-title"/>
+                <Label fx:id="labelPdf" text="Aucun PDF genere" styleClass="hint" wrapText="true"/>
+                <HBox spacing="8">
+                    <Button text="Generer PDF" onAction="#genererPdf"
+                            styleClass="btn-primary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="Ouvrir" onAction="#ouvrirPdf"
+                            styleClass="btn-secondary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    <Button text="Imprimer" onAction="#imprimerPdf"
+                            styleClass="btn-secondary" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox styleClass="footer" alignment="CENTER_LEFT">
+            <Label fx:id="labelMessage" styleClass="message-label" wrapText="true"/>
+        </HBox>
+    </bottom>
+</BorderPane>
