@@ -11,8 +11,11 @@ une configuration externe : il n'embarque ni identifiants MySQL, ni comptes de d
 
 ```
 Part2/
-  pom.xml                         Java 21, JavaFX 21, PDFBox 3.0.3
+  pom.xml                         Java 21, JavaFX 21, PDFBox 3.0.3, JUnit 5 (test)
   db/schema_part2.sql             schéma Partie 2 compatible avec alvelys_db
+  db/part2_demo.sql               données fictives de démonstration (schéma intégré)
+  docs/                           PART2.md, INTEGRATION_M2_PARTIE2.md
+  screens/                        5 captures d'écran des interfaces
   src/main/java/ma/alvelys/
     Launcher.java                 point d'entrée JavaFX (5 onglets)
     config/ApplicationContext.java  IoC minimal + connexion JDBC
@@ -30,6 +33,10 @@ Part2/
     application.properties        configuration sans secret
     views/                       5 écrans FXML
     css/part2.css                 feuille de style partagée
+  src/test/java/ma/alvelys/
+    service/impl/                 ActeRealiseServiceImplTest, ConsultationServiceImplTest
+    part2/Part2RefonteTest        cycle ordonnance, certificat + PDF, JDBC lecture seule
+  screens/                        01-consultations ... 05-certificats (PNG 1240x760)
 ```
 
 ## Base de données
@@ -67,6 +74,23 @@ La fenêtre principale présente cinq onglets : Consultations, Actes réalisés,
 Ordonnances et Certificats. Les ordonnances et certificats disposent des boutons
 **Générer PDF**, **Ouvrir** et **Imprimer** ; les fichiers sont écrits dans
 `~/Documents/ALVELYS/Documents medicaux`.
+
+## Tests
+
+```powershell
+mvn test
+```
+
+Les trois classes de test couvrent les services cliniques (consultations, actes réalisés),
+le cycle de vie d'une ordonnance, la validation des certificats et la génération PDF.
+Le contrôle JDBC en lecture seule est ignoré s'il n'y a pas de configuration externe
+(`-Dalvelys.config=...`) ou si MySQL n'est pas joignable.
+
+## Captures d'écran
+
+Le dossier `screens/` contient les captures des cinq interfaces (Consultations, Actes
+réalisés, Antécédents, Ordonnances, Certificats), générées depuis l'application lancée
+sur la base `alvelys_db`.
 
 ## Architecture
 
